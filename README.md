@@ -78,10 +78,11 @@ $software-engineering 이 변경을 구현하고 검증해줘.
 - `correct` — 반복 오류의 원인을 찾아 구조·검증으로 재발을 방지
 - `verification` — 실제 사용자 경로의 재현 가능한 검증 및 중요한 불변조건 검증
 - `experiment` — 가설 비교, 측정 기반 개선, 블라인드 에이전트 평가 및 기록된 산출물의 선택적 결정론적 회귀 비교
+- `be-delusional` — 개선 목표의 탐색 상한을 깨고, 근본적 대안과 검증 가능한 도전적 목표를 설계
 
 명시적으로 호출한 스킬의 `SKILL.md`와 필요한 reference만 읽습니다. 스킬과 helper는 설치 상태로 유지하며, 전역 지침에서 특정 workflow·모델·위임을 강제하지 않습니다.
 
-위 세 신규 스킬의 방법론은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)의 correct, verification, hillclimb, benchmark, eval에서 착안해 이 키트의 권한·비용·검증 기준에 맞게 독립적으로 작성했습니다. 외부 플러그인이나 모델을 필수 의존성으로 추가하지 않습니다.
+`correct`, `verification`, `experiment`의 방법론은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)의 correct, verification, hillclimb, benchmark, eval에서 착안해 이 키트의 권한·비용·검증 기준에 맞게 독립적으로 작성했습니다. 외부 플러그인이나 모델을 필수 의존성으로 추가하지 않습니다. `be-delusional`은 [DannyMac180/skills](https://github.com/DannyMac180/skills/blob/main/be-delusional/SKILL.md)의 목표 확대 아이디어에서 착안해 목적·비용·권한·실증 검증 중심으로 독립적으로 작성했습니다.
 
 ## Custom pets
 
@@ -181,7 +182,8 @@ davis-agent-kit/
 │   ├── writing-quality/
 │   ├── correct/
 │   ├── verification/
-│   └── experiment/
+│   ├── experiment/
+│   └── be-delusional/
 ├── pets/
 ├── templates/
 │   └── BOARD.md

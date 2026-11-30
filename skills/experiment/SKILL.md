@@ -1,12 +1,11 @@
 ---
 name: experiment
-description: Design and run falsifiable comparisons, sustained measured improvement, and blinded agent or prompt evaluations with reproducible evidence. Use only when explicitly selected.
-disable-model-invocation: true
+description: Use when a material decision depends on comparing competing hypotheses, strategies, designs or prompts with empirical evidence, or when sustained measured improvement is requested. Skip obvious fixes and routine testing; use existing sufficient evidence first.
 ---
 
 # Experiment
 
-Use experiments to choose actions or improve a system, not to manufacture proof for a preferred answer. Work within existing resource and action authority.
+Use experiments to choose actions or improve a system, not to manufacture proof for a preferred answer. Work within existing resource and action authority. If existing evidence already resolves the decision, or the expected value of a new experiment is too low, do not launch one. Design rather than run experiments when execution is not authorized.
 
 1. Identify the real decision, causal hypothesis and plausible competing explanation. Select representative workloads, acceptance criteria, failure costs and a comparison baseline before changing the system. If the symptom cannot be reproduced, fix the measurement or investigate first.
 2. Choose a measurement that reflects the user's outcome and guardrails that must not regress. Establish its sensitivity, noise and validity using the existing harness; read `references/measurement.md` for quantitative comparisons. Preserve the baseline, versions, environment, data and commands needed to rerun.

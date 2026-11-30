@@ -2,5 +2,3 @@ interface:
   display_name: "Be delusional"
   short_description: "Design ambitious, evidence-led improvement goals"
   default_prompt: "Use $be-delusional to challenge this goal and identify a materially better, verifiable alternative."
-policy:
-  allow_implicit_invocation: false

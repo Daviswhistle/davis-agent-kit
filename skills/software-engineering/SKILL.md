@@ -1,7 +1,6 @@
 ---
 name: software-engineering
-description: Use for software implementation, modification, debugging, refactoring, or code review. Use CRA or TCA when warranted.
-disable-model-invocation: true
+description: Use for consequential or complex software changes when execution-path analysis, risk-based verification, coordinated implementation, or independent commit review materially helps. Skip routine edits, ordinary coding and straightforward fixes covered by native tools and existing tests.
 ---
 
 # Software Engineering
@@ -10,7 +9,7 @@ This optional workflow covers software-specific implementation, validation, CRA/
 
 ## Selection
 
-For software changes:
+Use the native harness directly for routine changes with clear acceptance criteria and sufficient existing checks. For consequential changes where this workflow adds value:
 
 1. define one coherent task unit, authority and checkable completion criteria;
 2. inspect the actual execution path before editing;
@@ -19,7 +18,7 @@ For software changes:
 5. decide whether CRA is warranted after local validation;
 6. use TCA only when multiple independently reviewable task commits materially improve correctness, recovery or reviewability.
 
-Do not create workflow ceremony merely because a task is difficult or has many steps. When a repeated failure needs structural prevention, a project lacks a repeatable check of real behavior or critical invariants, or alternatives need empirical comparison, use the relevant method from the correct, verification or experiment skill if it materially helps the task. Those skills remain explicitly invocable; do not make them mandatory phases or duplicate CRA/TCA.
+Do not create workflow ceremony merely because a task is difficult or has many steps. When a repeated failure needs structural prevention, a project lacks a repeatable check of real behavior or critical invariants, or alternatives need empirical comparison, use the relevant method from the correct, verification or experiment skill if it materially helps the task. Do not chain skills by default, make them mandatory phases, or duplicate CRA/TCA.
 
 ## Delegated software resource candidates
 

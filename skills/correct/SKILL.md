@@ -1,12 +1,11 @@
 ---
 name: correct
-description: Diagnose repeated agent or project mistakes and remove their causes with the least costly enforceable change. Use only when explicitly selected.
-disable-model-invocation: true
+description: Use after recurring mistakes, repeated failed fixes, or a single costly failure that suggests a structural cause and warrants durable prevention. Skip isolated low-impact errors with a known straightforward correction.
 ---
 
 # Correct
 
-Turn observed failures into durable improvements, not an ever-growing instruction file. Authority comes from the user and applicable AGENTS.md.
+Turn observed failures into durable improvements, not an ever-growing instruction file. Authority comes from the user and applicable AGENTS.md. If inspection shows an isolated mistake with a sufficient local fix, make that fix within the requested scope and stop. Do not create a prevention project by default.
 
 1. Inspect the actual failure, recent relevant changes, authorized feedback and existing checks. Group recurring symptoms by causal mechanism; distinguish observed behavior from inferred causes. Distinguish a missing contract, a contract not followed, tool/data failure, routing/control-flow failure, and a faulty check or artifact; do not fix a rule when the mechanism lies elsewhere. A single costly failure can justify action. Do not search unrelated private sessions or publish raw traces.
 2. Test the underlying premise before repeating a failed approach. Reproduce the old failure when practical; identify the first incorrect state or decision, the intended behavior and valid cases that must remain possible.

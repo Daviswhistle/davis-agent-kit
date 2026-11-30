@@ -1,12 +1,11 @@
 ---
 name: verification
-description: Create or improve reproducible project-local verification of real user behavior and critical invariants, including formal verification when warranted. Use only when explicitly selected.
-disable-model-invocation: true
+description: Use when important user-facing behavior, safety invariants, retries or state transitions lack convincing repeatable evidence, or when existing checks miss a consequential risk. Skip routine changes adequately covered by existing tests.
 ---
 
 # Verification
 
-Make the important behavior cheaply repeatable to verify. Use existing test and control tools first. Scope and action authority come from the user and applicable AGENTS.md.
+Make the important behavior cheaply repeatable to verify. Use existing test and control tools first. Scope and action authority come from the user and applicable AGENTS.md. If existing checks already establish the relevant behavior at the required risk level, use them and stop. Add persistent verification only for a demonstrated gap.
 
 ## Real behavior
 

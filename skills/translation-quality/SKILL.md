@@ -1,7 +1,6 @@
 ---
 name: translation-quality
-description: Translate non-trivial documents into Korean or review and revise Korean translations. Use the applicable general, transcript, or formal-report workflow to preserve meaning, source coverage, terminology, and numbers.
-disable-model-invocation: true
+description: Use for non-trivial Korean document translation or translation review where source coverage, terminology, numbers, or speaker/report structure are at risk, especially long, technical, financial or publication-ready material. Skip short straightforward translations.
 ---
 
 # Translation Quality

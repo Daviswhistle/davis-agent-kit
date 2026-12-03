@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "scope": "Primary-source references for conditional Buffett-style business analysis; no return or behavioral efficacy claim.",
+  "checked_on": "2026-12-03",
+  "temporal_policy": "reporting_year is not a publication date. document_date records an explicit signature or meeting date. available_at is null unless public availability is independently established. Null availability is ineligible as point-in-time decision evidence until verified.",
+  "sources": [
+    {
+      "id": "BRK-L1986",
+      "title": "Berkshire Hathaway 1986 shareholder letter and accounting appendix",
+      "url": "https://www.berkshirehathaway.com/letters/1986.html",
+      "document_date": "1987-02-27",
+      "available_at": null,
+      "date_basis": "Explicit signature date at the end of the letter; public release date not verified.",
+      "locator": "Appendix following signature: owner-earnings definition and maintenance expenditure discussion.",
+      "topics": ["owner earnings", "maintenance capex", "working capital", "accounting adjustments"],
+      "access_note": "Opened Berkshire-hosted text and checked definition and signature."
+    },
+    {
+      "id": "BRK-L1989",
+      "title": "Berkshire Hathaway 1989 shareholder letter",
+      "url": "https://www.berkshirehathaway.com/letters/1989.html",
+      "document_date": "1990-03-02",
+      "available_at": null,
+      "date_basis": "Explicit signature date; public release date not verified.",
+      "locator": "Common-stock discussion after holdings table: Coca-Cola; later 25-year mistakes discussion: business economics, management, and temporary Amex problems.",
+      "topics": ["Coca-Cola", "American Express", "management", "business quality", "turnarounds"],
+      "access_note": "Opened Berkshire-hosted text and checked relevant passages and signature."
+    },
+    {
+      "id": "BRK-L1992",
+      "title": "Berkshire Hathaway 1992 shareholder letter",
+      "url": "https://www.berkshirehathaway.com/letters/1992.html",
+      "document_date": "1993-03-01",
+      "available_at": null,
+      "date_basis": "Explicit signature date; public release date not verified.",
+      "locator": "Common-stock investment discussion: growth, incremental returns, discounted cash flows, and margin of safety before fixed-income section.",
+      "topics": ["intrinsic value", "margin of safety", "growth", "incremental return on capital"],
+      "access_note": "Opened Berkshire-hosted text and checked relevant passages and signature."
+    },
+    {
+      "id": "BRK-L1993",
+      "title": "Berkshire Hathaway 1993 shareholder letter",
+      "url": "https://www.berkshirehathaway.com/letters/1993.html",
+      "document_date": "1994-03-01",
+      "available_at": null,
+      "date_basis": "Explicit signature date; public release date not verified.",
+      "locator": "Dexter Shoe section; common-stock investments section on concentration and loss risk.",
+      "topics": ["Dexter", "concentration", "risk", "acquisition thesis"],
+      "access_note": "Opened Berkshire-hosted text and checked acquisition description, concentration passage, and signature."
+    },
+    {
+      "id": "BRK-L1994",
+      "title": "Berkshire Hathaway 1994 shareholder letter",
+      "url": "https://www.berkshirehathaway.com/letters/1994.html",
+      "document_date": "1995-03-07",
+      "available_at": null,
+      "date_basis": "Explicit signature date; public release date not verified.",
+      "locator": "Common-stock investments: Amex history, after Coca-Cola and Washington Post recollections, before mistakes discussion.",
+      "topics": ["American Express", "salad-oil scandal", "position size", "retrospective evidence"],
+      "access_note": "Opened Berkshire-hosted text. Original says about 40%, $13 million, and over 5%; do not use erroneous figures appearing in third-party copies."
+    },
+    {
+      "id": "BRK-L1996",
+      "title": "Berkshire Hathaway 1996 shareholder letter",
+      "url": "https://www.berkshirehathaway.com/letters/1996.html",
+      "document_date": "1997-02-28",
+      "available_at": null,
+      "date_basis": "Explicit signature date; public release date not verified.",
+      "locator": "Advice to individual investors after index-fund paragraph: competence boundaries and long-term business ownership.",
+      "topics": ["circle of competence", "holding period", "individual investors"],
+      "access_note": "Opened Berkshire-hosted text and checked advice passage and signature."
+    },
+    {
+      "id": "BRK-L2007",
+      "title": "Berkshire Hathaway 2007 shareholder letter",
+      "url": "https://www.berkshirehathaway.com/letters/2007ltr.pdf",
+      "document_date": null,
+      "available_at": null,
+      "date_basis": "Signature gives February 2008 without a day. Exact document date and actual public availability were not independently verified.",
+      "locator": "Printed pp.6–9 (PDF pages 5–8 of 21): moat, See's, capital intensity, Dexter; signature printed p.22.",
+      "topics": ["moat", "See's", "Dexter", "capital intensity", "stock-financed acquisitions"],
+      "access_note": "Opened Berkshire PDF and checked relevant passages and month-only signature."
+    },
+    {
+      "id": "BRK-L2010",
+      "title": "Berkshire Hathaway 2010 shareholder letter",
+      "url": "https://www.berkshirehathaway.com/letters/2010ltr.pdf",
+      "document_date": "2011-02-26",
+      "available_at": null,
+      "date_basis": "Explicit signature date; public release date not verified.",
+      "locator": "Printed pp.22–24: liquidity, Treasury bills, bank lines and collateral; signature printed p.26.",
+      "topics": ["liquidity", "leverage", "survival", "financial flexibility"],
+      "access_note": "Opened Berkshire PDF and checked liquidity passage and signature."
+    },
+    {
+      "id": "BRK-L2020",
+      "title": "Berkshire Hathaway 2020 shareholder letter",
+      "url": "https://www.berkshirehathaway.com/letters/2020ltr.pdf",
+      "document_date": "2021-02-27",
+      "available_at": null,
+      "date_basis": "Explicit signature date; public release date not verified.",
+      "locator": "Printed pp.6–7 (PDF pages 5–6 of 14): repurchase criteria and Apple ownership; signature printed p.15.",
+      "topics": ["Apple", "share repurchases", "per-share economics", "capital allocation"],
+      "access_note": "Opened Berkshire PDF; checked general-account qualification, ownership figures, and signature."
+    },
+    {
+      "id": "BRK-M2017-AM",
+      "title": "2017 Berkshire Hathaway annual meeting, morning session, CNBC recording and transcript",
+      "url": "https://buffett.cnbc.com/video/2017/05/06/morning-session---2017-berkshire-hathaway-annual-meeting.html",
+      "document_date": "2017-05-06",
+      "available_at": null,
+      "date_basis": "Archive explicitly identifies the meeting as May 6, 2017. Meeting date does not establish when this archive transcript became publicly available.",
+      "locator": "Chapter 13 on airline industry investment; question comparing IBM and Apple, answer discussing consumer behavior.",
+      "topics": ["airlines", "capacity", "industry economics", "Apple", "consumer behavior"],
+      "access_note": "Relevant primary transcript passages verified in search-index output from CNBC's own archive. Direct open returned an access error. Exact quotations should be checked against recording."
+    },
+    {
+      "id": "BRK-M2020-QA",
+      "title": "2020 Berkshire Hathaway annual meeting, Q&A, CNBC recording and transcript",
+      "url": "https://buffett.cnbc.com/video/2020/05/04/berkshire-hathaway-annual-meeting-qa---may-02-2020.html",
+      "document_date": "2020-05-02",
+      "available_at": null,
+      "date_basis": "Archive explicitly identifies the meeting as May 2, 2020. URL path contains May 4, but a URL path is not proof of publication date.",
+      "locator": "Q&A chapter 2: confirmation of selling all stakes in four airlines, changed outlook, demand and capacity uncertainty.",
+      "topics": ["airlines", "thesis revision", "sell decisions", "uncertainty"],
+      "access_note": "Relevant primary transcript passages verified in search-index output from CNBC's own archive. Direct open returned an access error. Exact quotations should be checked against recording."
+    }
+  ]
+}

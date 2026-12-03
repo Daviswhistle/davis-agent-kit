@@ -1,0 +1,4 @@
+interface:
+  display_name: "Value Investment Research"
+  short_description: "Research businesses, value cash flows, and test theses"
+  default_prompt: "Use $value-investment to investigate the business, calculate its value, challenge the thesis, and save a reproducible decision."

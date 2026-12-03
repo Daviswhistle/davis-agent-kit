@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "company": "Example",
+  "security": "EX",
+  "as_of": "2024-04-02T12:00:00Z",
+  "mode": "synthetic",
+  "currency": "USD",
+  "unit": "millions",
+  "price_input": "market_price",
+  "price_at": "2024-04-02T12:00:00Z",
+  "inputs": {
+    "cash": {
+      "kind": "fact",
+      "value": 20,
+      "unit": "money",
+      "source_id": "filing",
+      "locator": "cash flow",
+      "period": "2023"
+    },
+    "debt": {
+      "kind": "fact",
+      "value": 25,
+      "unit": "money",
+      "source_id": "filing",
+      "locator": "balance sheet",
+      "period": "2023"
+    },
+    "shares": {
+      "kind": "fact",
+      "value": 10,
+      "unit": "shares",
+      "source_id": "filing",
+      "locator": "cover",
+      "period": "2024-04-01"
+    },
+    "rate": {
+      "kind": "assumption",
+      "value": 0.1,
+      "unit": "ratio",
+      "rationale": "Scenario cost of capital"
+    },
+    "growth": {
+      "kind": "assumption",
+      "value": 0,
+      "unit": "ratio",
+      "rationale": "No perpetuity growth"
+    },
+    "zero": {
+      "kind": "assumption",
+      "value": 0,
+      "unit": "money",
+      "rationale": "Fixture has no other claims or cash"
+    },
+    "market_price": {
+      "kind": "assumption",
+      "value": 20,
+      "unit": "price",
+      "rationale": "Synthetic entry price"
+    }
+  },
+  "scenarios": [
+    {
+      "name": "base",
+      "role": "base",
+      "model": {
+        "method": "dcf_firm",
+        "currency": "USD",
+        "unit": "millions",
+        "shares": {
+          "ref": "shares"
+        },
+        "quote_price": {
+          "ref": "market_price"
+        },
+        "cash_flows": [
+          {
+            "ref": "cash"
+          }
+        ],
+        "discount_rate": {
+          "ref": "rate"
+        },
+        "terminal_growth": {
+          "ref": "growth"
+        },
+        "bridge": {
+          "excess_cash": {
+            "ref": "zero"
+          },
+          "debt": {
+            "ref": "debt"
+          },
+          "preferred": {
+            "ref": "zero"
+          },
+          "noncontrolling": {
+            "ref": "zero"
+          },
+          "other_claims": {
+            "ref": "zero"
+          }
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "business": "A fixture cash generator.",
+    "thesis": "Stable returns.",
+    "counter_thesis": "Cash falls with demand.",
+    "falsifiers": [
+      "Cash falls below 10"
+    ],
+    "unknowns": [
+      "Future demand"
+    ]
+  },
+  "decision": {
+    "posture": "watch",
+    "reason": "Price exceeds scenario value.",
+    "trigger": "Observed economics or price improves.",
+    "opportunity_cost": "Compare cash."
+  }
+}

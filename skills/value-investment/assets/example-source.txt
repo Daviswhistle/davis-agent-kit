@@ -1,0 +1,4 @@
+Synthetic example, not a real company filing.
+Revenue 100. Cash flow 20. Total debt 25. Ordinary shares 10.
+Units: USD millions; ordinary shares in millions.
+Publication: 2024-04-01T12:00:00Z, explicitly fictional.

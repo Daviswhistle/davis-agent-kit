@@ -78,6 +78,7 @@ $software-engineering 이 변경을 구현하고 검증해줘.
 - `correct` — 반복 오류의 원인을 찾아 구조·검증으로 재발을 방지
 - `verification` — 실제 사용자 경로의 재현 가능한 검증 및 중요한 불변조건 검증
 - `experiment` — 가설 비교, 측정 기반 개선, 블라인드 에이전트 평가 및 기록된 산출물의 선택적 결정론적 회귀 비교
+- `value-investment` — 기업의 경제성, 내재가치, 투자 가설 반증 및 판단 평가
 - `be-delusional` — 개선 목표의 탐색 상한을 깨고, 근본적 대안과 검증 가능한 도전적 목표를 설계
 
 선택한 스킬의 `SKILL.md`와 필요한 reference만 읽습니다. 스킬과 helper는 설치 상태로 유지하며, 전역 지침에서 특정 workflow·모델·위임을 강제하지 않습니다.
@@ -183,7 +184,8 @@ davis-agent-kit/
 │   ├── correct/
 │   ├── verification/
 │   ├── experiment/
-│   └── be-delusional/
+│   ├── be-delusional/
+│   └── value-investment/
 ├── pets/
 ├── templates/
 │   └── BOARD.md

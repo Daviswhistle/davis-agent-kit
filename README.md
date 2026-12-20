@@ -53,7 +53,7 @@ python3 scripts/install_claude.py --check  # 확인만 수행
 - 전역 규칙: `~/.claude/rules/davis-agent-kit.md` → 이 저장소의 `AGENTS.md`
 - 사용자 스킬: `~/.claude/skills/<skill-name>` → 이 저장소의 `skills/<skill-name>`
 - 로컬 보드: Codex와 같은 `~/.agents/BOARD.md`를 생성하거나 기존 내용을 보존합니다. `--claude-home`을 바꾸면 그 옆 `.agents/`를 쓰며, `--agents-home`으로 따로 지정할 수 있습니다.
-- 스킬은 작업에 실질적으로 도움이 될 때 모델이 선택하거나 `/software-engineering`처럼 사용자가 직접 호출할 수 있습니다.
+- 스킬은 작업에 실질적으로 도움이 될 때 모델이 선택하거나 `/experiment`처럼 사용자가 직접 호출할 수 있습니다.
 - 기존 `~/.claude/CLAUDE.md`, `settings.json` 및 다른 규칙·스킬은 수정하지 않습니다. 충돌하면 중단합니다.
 - 경로를 바꾸려면 `--claude-home /path/to/.claude`를 사용합니다. macOS와 WSL은 각 환경에서 설치합니다.
 - 새 로컬 Claude Code 세션에서 적용됩니다. 일반 Claude 채팅과 Cowork는 지원 범위가 아닙니다.
@@ -62,10 +62,10 @@ python3 scripts/install_claude.py --check  # 확인만 수행
 
 일반 작업은 기본 하네스로 수행합니다. 스킬은 설명에 명시된 조건에서 결과에 실질적으로 기여할 때 모델이 선택할 수 있고, `$skill-name`으로 직접 호출할 수도 있습니다. 선택한 스킬의 관련 방법과 필요한 참조만 적용하며, 자동 선택은 위임·추가 비용·범위 확대·운영 변경을 승인하지 않습니다.
 
-소프트웨어 변경에 구현·검증·필요한 독립 리뷰 절차를 적용하려면:
+두 구현의 성능을 비교할 때는 다음처럼 요청할 수 있습니다.
 
 ```text
-$software-engineering 이 변경을 구현하고 검증해줘.
+$experiment 두 구현의 처리 시간과 메모리 사용량을 같은 입력으로 비교해줘.
 ```
 
 ## Skills
@@ -73,16 +73,12 @@ $software-engineering 이 변경을 구현하고 검증해줘.
 현재 포함된 주요 skill은 다음과 같습니다.
 
 - `translation-quality` — 비단순 한국어 번역, transcript·재무보고서 번역, source/numeric/format QA
-- `software-engineering` — 소프트웨어 변경의 구현·검증과 위임 시의 자원 후보, 필요할 때 CRA/TCA
 - `writing-quality` — 글쓰기 자체가 품질 병목인 원고·장문 분석·게시용 문서 작성과 편집
-- `correct` — 반복 오류의 원인을 찾아 구조·검증으로 재발을 방지
-- `verification` — 실제 사용자 경로의 재현 가능한 검증 및 중요한 불변조건 검증
 - `experiment` — 가설 비교, 측정 기반 개선, 블라인드 에이전트 평가 및 기록된 산출물의 선택적 결정론적 회귀 비교
-- `be-delusional` — 개선 목표의 탐색 상한을 깨고, 근본적 대안과 검증 가능한 도전적 목표를 설계
 
 선택한 스킬의 `SKILL.md`와 필요한 reference만 읽습니다. 스킬과 helper는 설치 상태로 유지하며, 전역 지침에서 특정 workflow·모델·위임을 강제하지 않습니다.
 
-`correct`, `verification`, `experiment`의 방법론은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)의 correct, verification, hillclimb, benchmark, eval에서 착안해 이 키트의 권한·비용·검증 기준에 맞게 독립적으로 작성했습니다. 외부 플러그인이나 모델을 필수 의존성으로 추가하지 않습니다. `be-delusional`은 [DannyMac180/skills](https://github.com/DannyMac180/skills/blob/main/be-delusional/SKILL.md)의 목표 확대 아이디어에서 착안해 목적·비용·권한·실증 검증 중심으로 독립적으로 작성했습니다.
+`experiment`의 방법론은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)의 correct, verification, hillclimb, benchmark, eval에서 착안해 이 키트의 권한·비용·검증 기준에 맞게 독립적으로 작성했습니다. 외부 플러그인이나 모델을 필수 의존성으로 추가하지 않습니다.
 
 ## Custom pets
 
@@ -131,10 +127,6 @@ python3 tools/agent-workspace/workspace.py
 
 ## Advanced
 
-### 모델 운용 범위
-
-- `software-engineering`의 직무별 자원 후보와 launcher 설정은 위임이 별도로 타당할 때만 적용합니다. 후보를 쓰기 위해 worker를 만들지 않습니다.
-
 ### AGY 품질 보정
 
 Antigravity CLI(`agy`)에도 이 kit의 보정 지침을 전역으로 적용하려면:
@@ -178,12 +170,8 @@ davis-agent-kit/
 │       └── davis-agent-kit.md
 ├── skills/
 │   ├── translation-quality/
-│   ├── software-engineering/
 │   ├── writing-quality/
-│   ├── correct/
-│   ├── verification/
-│   ├── experiment/
-│   └── be-delusional/
+│   └── experiment/
 ├── pets/
 ├── templates/
 │   └── BOARD.md

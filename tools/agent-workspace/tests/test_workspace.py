@@ -54,16 +54,17 @@ class WorkspaceTests(unittest.TestCase):
         self.assertIn('담당: 2단계 claude:' + CLAUDE_ID, page)
         self.assertNotIn('담당: 1단계 codex:' + CODEX_ID, page)
 
+    # The next three checks guard single-threaded redaction cost, excluding scheduler waits.
     def test_identifier_dense_record_restores_ids_in_one_pass_before_summary(self):
         text = (CODEX_ID + '\n') * 20000 + ' commit ' + 'a' * 40 + ' date 2099-01-01 token=exampleCredential'
         event = {'type': 'response_item', 'payload': {'type': 'function_call_output', 'output': text}}
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / 'session.jsonl'
             raw = (json.dumps(event) + '\n').encode(); self.assertLess(len(raw), 768000)
-            path.write_bytes(raw); started = time.perf_counter()
+            path.write_bytes(raw); started = time.thread_time()
             with patch.object(dashboard, 'paths', return_value={'codex:' + CODEX_ID: path}):
                 data = dashboard.conversation('codex:' + CODEX_ID)
-            self.assertLess(time.perf_counter() - started, 1.5)
+            self.assertLess(time.thread_time() - started, 1.5)
             self.assertEqual(path.read_bytes(), raw)
             self.assertEqual(len(data['messages']), 1)
             self.assertTrue(data['messages'][0]['text'].startswith(CODEX_ID))
@@ -80,11 +81,11 @@ class WorkspaceTests(unittest.TestCase):
         from agent_workspace.agent_chat import safe_text
         for size in (16000, 160000):
             text = 'eyJ-' * (size // 4)
-            started = time.perf_counter()
+            started = time.thread_time()
             self.assertEqual(dashboard.mask(text), text)
             if size <= 16000:
                 safe_text(text)
-            self.assertLess(time.perf_counter() - started, 1.5)
+            self.assertLess(time.thread_time() - started, 1.5)
         token = '.'.join(('eyJabcdefghijk', 'abcdefghijk', 'abcdefghijk'))
         for prefix in ('', 'name-', '漢字-', '/workspace/file-', 'token='):
             with self.subTest(prefix=prefix):
@@ -100,17 +101,17 @@ class WorkspaceTests(unittest.TestCase):
         from agent_workspace.agent_chat import safe_text
         # Test bounded cases first so the old quadratic algorithm fails quickly.
         for text in ('a-' * 8000, 'key-' * 4000, 'secret-' * 2000):
-            started = time.perf_counter()
+            started = time.thread_time()
             self.assertEqual(dashboard.mask(text), text)
             safe_text(text)
-            self.assertLess(time.perf_counter() - started, 1.5)
+            self.assertLess(time.thread_time() - started, 1.5)
         large = 'key-' * 100000
-        started = time.perf_counter()
+        started = time.thread_time()
         row = dashboard.project_messages([{'type': 'response_item', 'payload': {
             'type': 'function_call_output', 'output': large}}], 'codex')[0]
         self.assertEqual(row['role'], 'tool')
         self.assertLessEqual(len(row['text']), 4010)
-        self.assertLess(time.perf_counter() - started, 2.5)
+        self.assertLess(time.thread_time() - started, 2.5)
         for name in ('a-' * 1000 + 'api-key', 'token-' * 200 + 'suffix', 'x-Authorization', 'κey-token'):
             value = name + '="exampleCredential"'
             self.assertNotIn('exampleCredential', dashboard.mask(value))

@@ -4,6 +4,7 @@ import http.client
 import json
 import os
 from pathlib import Path
+import select
 import socket
 import subprocess
 import sys
@@ -22,9 +23,11 @@ PACKAGE = Path(__file__).resolve().parents[1]
 
 
 class ActivationTests(unittest.TestCase):
-    def child(self, code, env=None):
-        return subprocess.run([sys.executable, '-c', code], env={**os.environ, 'PYTHONPATH': str(PACKAGE), **(env or {})},
-                              capture_output=True, text=True, timeout=15)
+    def wait_for_start(self, proc):
+        # Keep interpreter startup outside the request and descriptor checks.
+        ready, _, _ = select.select([proc.stdout], [], [], 30)
+        self.assertTrue(ready, 'worker startup timed out')
+        self.assertTrue(proc.stdout.read(1), 'worker exited before startup')
 
     def test_absent_or_foreign_pid_never_consumes_fd(self):
         for env in ({}, {'LISTEN_PID': '0', 'LISTEN_FDS': '1', 'LISTEN_FDNAMES': 'test'}):
@@ -40,6 +43,7 @@ class ActivationTests(unittest.TestCase):
             code = f'''
 import os, socket
 from agent_workspace.serve import inherited_socket
+print("ready", flush=True)
 s=socket.socket(); s.bind(({address!r}, 0)); port=s.getsockname()[1]
 if {listening!r}: s.listen()
 if s.fileno()!=3: os.dup2(s.fileno(),3); s.close()
@@ -56,8 +60,15 @@ except ValueError:
  assert not {expected!r}
 assert 'LISTEN_PID' not in os.environ and 'LISTEN_FDS' not in os.environ
 '''
-            result = self.child(code)
-            self.assertEqual(result.returncode, 0, result.stderr)
+            with subprocess.Popen([sys.executable, '-c', code], env={**os.environ, 'PYTHONPATH': str(PACKAGE)},
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as proc:
+                try:
+                    self.wait_for_start(proc)
+                    _, err = proc.communicate(timeout=15)
+                    self.assertEqual(proc.returncode, 0, err)
+                finally:
+                    if proc.poll() is None:
+                        proc.kill()
 
     def test_multiple_or_invalid_descriptor_count_fails(self):
         for count in ('2', '-1', 'invalid'):
@@ -94,7 +105,14 @@ main(Config.load(sys.argv[2], {'idle_seconds': .2}))
                                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
                 try:
                     conn = http.client.HTTPConnection('127.0.0.1', port, timeout=5)
-                    conn.request('GET', '/'); response = conn.getresponse(); page = response.read().decode(); conn.close()
+                    try:
+                        conn.request('GET', '/')
+                        # Queue the request before startup, as a socket-activated client would.
+                        self.wait_for_start(proc)
+                        response = conn.getresponse()
+                        page = response.read().decode()
+                    finally:
+                        conn.close()
                     self.assertEqual(response.status, 200)
                     token = page.split('name="csrf-token" content="')[1].split('"')[0]
                     if old_token:
